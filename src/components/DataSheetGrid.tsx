@@ -79,6 +79,7 @@ export const DataSheetGrid = React.memo(
         autoAddRow = false,
         lockRows = false,
         disableExpandSelection = false,
+        disableSmartDelete = false,
         duplicateRow = DEFAULT_DUPLICATE_ROW,
         contextMenuComponent: ContextMenuComponent = ContextMenu,
         disableContextMenu: disableContextMenuRaw = false,
@@ -562,7 +563,8 @@ export const DataSheetGrid = React.memo(
       )
 
       const deleteSelection = useCallback(
-        (smartDelete = true) => {
+        (_smartDelete = true) => {
+          const smartDelete = _smartDelete && !disableSmartDelete
           if (!activeCell) {
             return
           }
@@ -1408,7 +1410,7 @@ export const DataSheetGrid = React.memo(
             }
           }
 
-          if (event.key.startsWith('Arrow') || event.key === 'Tab') {
+          if (event.key?.startsWith('Arrow') || event.key === 'Tab') {
             if (editing && columns[activeCell.col + 1].disableKeys) {
               return
             }
